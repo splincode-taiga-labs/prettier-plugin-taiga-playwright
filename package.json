@@ -1,14 +1,50 @@
 {
-  "name": "prettier-plugin-taiga-playwright",
-  "version": "0.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Formatting conventions for Playwright AAA test steps",
-  "scripts": {
-    "test": "node --test",
-    "format:check": "prettier . --check"
-  },
-  "devDependencies": {
-    "prettier": "^3.6.0"
-  }
+    "name": "prettier-plugin-taiga-playwright",
+    "version": "0.1.0",
+    "description": "Format Arrange, Act, and Assert steps in Playwright tests",
+    "type": "module",
+    "exports": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "scripts": {
+        "test": "npm run build && node --test test/*.test.ts",
+        "test:e2e": "playwright test examples/salary.spec.ts",
+        "format:check": "prettier . --check",
+        "format": "prettier . --write",
+        "prepack": "npm test",
+        "build": "tsc -p tsconfig.build.json",
+        "start": "ng serve example --host localhost --port 4200",
+        "build:example": "ng build example"
+    },
+    "dependencies": {
+        "typescript": "^5.9.3"
+    },
+    "devDependencies": {
+        "@angular/build": "^21.0.0",
+        "@angular/cli": "^21.0.0",
+        "@angular/common": "^21.0.0",
+        "@angular/compiler": "^21.0.0",
+        "@angular/compiler-cli": "^21.0.0",
+        "@angular/core": "^21.0.0",
+        "@angular/platform-browser": "^21.0.0",
+        "@playwright/test": "^1.56.0",
+        "@taiga-ui/prettier-config": "0.577.0",
+        "@types/node": "^24.0.0",
+        "prettier": "3.10.2",
+        "rxjs": "^7.8.2"
+    },
+    "peerDependencies": {
+        "prettier": "^3.6.0"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "publishConfig": {
+        "access": "public"
+    }
 }

@@ -1,0 +1,27 @@
+{
+    "version": 1,
+    "projects": {
+        "example": {
+            "projectType": "application",
+            "root": "examples",
+            "sourceRoot": "examples",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:application",
+                    "options": {
+                        "browser": "examples/main.ts",
+                        "index": "examples/index.html",
+                        "tsConfig": "examples/tsconfig.app.json",
+                        "outputPath": "dist-example"
+                    }
+                },
+                "serve": {
+                    "builder": "@angular/build:dev-server",
+                    "options": {
+                        "buildTarget": "example:build"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "compilerOptions": {
+        "strict": true,
+        "experimentalDecorators": true,
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "skipLibCheck": true,
+        "target": "ES2022"
+    },
+    "angularCompilerOptions": {
+        "strictTemplates": true
+    },
+    "files": ["main.ts"]
+}
