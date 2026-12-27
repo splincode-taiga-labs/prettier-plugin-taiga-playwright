@@ -8,7 +8,15 @@ export default {
         ...(taiga.overrides ?? []),
         {
             files: ['**/*.spec.ts', '**/*.pw.ts'],
-            options: {plugins: [...(taiga.plugins ?? []), ...(taiga.overrides ?? []).flatMap(({options}) => options.plugins ?? []), playwright]},
+            options: {
+                plugins: [
+                    ...(taiga.plugins ?? []),
+                    ...(taiga.overrides ?? []).flatMap(
+                        ({options}) => options.plugins ?? [],
+                    ),
+                    playwright,
+                ],
+            },
         },
     ],
 };
