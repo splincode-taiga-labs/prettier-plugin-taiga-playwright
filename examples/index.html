@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Salary</title>
+    </head>
+    <body>
+        <label>Salary <input value="100000" /></label>
+        <button type="button">Save</button>
+        <div role="status"></div>
+        <script>
+            document.querySelector('button').addEventListener('click', () => {
+                document.querySelector('[role=status]').textContent = document.querySelector('input').value;
+            });
+        </script>
+    </body>
+</html>
