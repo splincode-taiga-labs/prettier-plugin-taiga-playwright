@@ -17,8 +17,8 @@
     "scripts": {
         "test": "npm run build && node --test test/*.test.ts",
         "test:e2e": "playwright test examples/salary.spec.ts",
-        "format:check": "npm run build && prettier . --check",
-        "format": "npm run build && prettier . --write",
+        "format:check": "prettier . --check",
+        "format": "prettier . --write",
         "prepack": "npm test",
         "build": "tsc -p tsconfig.build.json",
         "start": "ng serve example --host localhost --port 4200",
