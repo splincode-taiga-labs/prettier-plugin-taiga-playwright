@@ -13,11 +13,11 @@ npm i -D prettier prettier-plugin-taiga-playwright
 import type {Config} from 'prettier';
 
 export default {
-    overrides: [
-        {
-            files: ['**/*.spec.ts', '**/*.pw.ts'],
-            options: {plugins: ['prettier-plugin-taiga-playwright']},
-        },
-    ],
+  overrides: [
+    {
+      files: ['**/*.spec.ts', '**/*.pw.ts'],
+      options: {plugins: ['prettier-plugin-taiga-playwright']},
+    },
+  ],
 } satisfies Config;
 ```
