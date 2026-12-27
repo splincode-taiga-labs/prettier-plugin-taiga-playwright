@@ -3,20 +3,24 @@
     "version": "0.1.0",
     "type": "module",
     "description": "Format Arrange, Act, and Assert steps in Playwright tests",
-    "exports": "./src/index.mjs",
+    "exports": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js"
+    },
     "files": [
-        "src",
+        "dist",
         "README.md"
     ],
     "engines": {
         "node": ">=20"
     },
     "scripts": {
-        "test": "node --test test/*.test.mjs",
+        "test": "npm run build && node --test test/*.test.ts",
         "test:e2e": "playwright test examples/salary.spec.ts",
-        "format:check": "prettier . --check",
-        "format": "prettier . --write",
-        "prepack": "npm test"
+        "format:check": "npm run build && prettier . --check",
+        "format": "npm run build && prettier . --write",
+        "prepack": "npm test",
+        "build": "tsc -p tsconfig.build.json"
     },
     "peerDependencies": {
         "prettier": "^3.6.0"
@@ -27,7 +31,8 @@
     "devDependencies": {
         "@playwright/test": "^1.56.0",
         "@taiga-ui/prettier-config": "0.577.0",
-        "prettier": "3.10.2"
+        "prettier": "3.10.2",
+        "@types/node": "^24.0.0"
     },
     "publishConfig": {
         "access": "public"
