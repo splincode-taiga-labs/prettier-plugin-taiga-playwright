@@ -7,7 +7,7 @@ export default defineConfig({
         browserName: 'chromium',
     },
     webServer: {
-        command: 'node examples/server.mjs',
+        command: 'node examples/server.ts',
         url: 'http://localhost:4200',
         reuseExistingServer: false,
     },
