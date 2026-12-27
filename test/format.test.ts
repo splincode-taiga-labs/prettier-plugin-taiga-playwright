@@ -24,5 +24,8 @@ test('separates AAA steps and is idempotent', async () => {
 test('does not change unrelated TypeScript formatting', async () => {
     const source = 'const value = 42;';
 
-    assert.equal(await format(source, options), await format(source, {parser: 'typescript'}));
+    assert.equal(
+        await format(source, options),
+        await format(source, {parser: 'typescript'}),
+    );
 });
