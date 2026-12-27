@@ -1,15 +1,35 @@
 {
     "name": "prettier-plugin-taiga-playwright",
-    "version": "0.0.0",
-    "private": true,
+    "version": "0.1.0",
     "type": "module",
-    "description": "Formatting conventions for Playwright AAA test steps",
+    "description": "Format Arrange, Act, and Assert steps in Playwright tests",
+    "exports": "./src/index.mjs",
+    "files": [
+        "src",
+        "README.md"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
     "scripts": {
-        "test": "node --test",
-        "format:check": "prettier . --check"
+        "test": "node --test test/*.test.mjs",
+        "test:e2e": "playwright test examples/salary.spec.ts",
+        "format:check": "prettier . --check",
+        "format": "prettier . --write",
+        "prepack": "npm test"
+    },
+    "peerDependencies": {
+        "prettier": "^3.6.0"
+    },
+    "dependencies": {
+        "typescript": "^5.9.3"
     },
     "devDependencies": {
+        "@playwright/test": "^1.56.0",
         "@taiga-ui/prettier-config": "0.577.0",
         "prettier": "3.10.2"
+    },
+    "publishConfig": {
+        "access": "public"
     }
 }
