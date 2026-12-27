@@ -1,3 +1,3 @@
 # prettier-plugin-taiga-playwright
 
-Playwright test formatting conventions for Arrange, Act, and Assert (AAA).
+Separates Arrange, Act, and Assert Playwright steps with blank lines.
