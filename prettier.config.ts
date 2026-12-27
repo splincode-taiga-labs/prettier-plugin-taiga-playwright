@@ -1,6 +1,6 @@
 import taiga from '@taiga-ui/prettier-config';
 
-import * as playwright from './src/index.mjs';
+import * as playwright from './dist/index.js';
 
 export default {
     ...taiga,
