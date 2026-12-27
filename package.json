@@ -20,7 +20,9 @@
         "format:check": "npm run build && prettier . --check",
         "format": "npm run build && prettier . --write",
         "prepack": "npm test",
-        "build": "tsc -p tsconfig.build.json"
+        "build": "tsc -p tsconfig.build.json",
+        "start": "ng serve example --host localhost --port 4200",
+        "build:example": "ng build example"
     },
     "peerDependencies": {
         "prettier": "^3.6.0"
@@ -32,7 +34,15 @@
         "@playwright/test": "^1.56.0",
         "@taiga-ui/prettier-config": "0.577.0",
         "prettier": "3.10.2",
-        "@types/node": "^24.0.0"
+        "@types/node": "^24.0.0",
+        "@angular/core": "^21.0.0",
+        "@angular/common": "^21.0.0",
+        "@angular/compiler": "^21.0.0",
+        "@angular/compiler-cli": "^21.0.0",
+        "@angular/platform-browser": "^21.0.0",
+        "@angular/cli": "^21.0.0",
+        "@angular/build": "^21.0.0",
+        "rxjs": "^7.8.2"
     },
     "publishConfig": {
         "access": "public"
