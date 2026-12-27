@@ -2,11 +2,7 @@ import {expect, test} from '@playwright/test';
 
 test('updates salary', async ({page}) => {
     await test.step('Arrange', async () => {
-        await page.setContent(`
-            <label>Salary <input value="100000"></label>
-            <button onclick="document.querySelector('[role=status]').textContent = document.querySelector('input').value">Save</button>
-            <div role="status"></div>
-        `);
+        await page.goto('/salary');
     });
 
     await test.step('Act', async () => {
