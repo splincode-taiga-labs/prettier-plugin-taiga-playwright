@@ -17,7 +17,9 @@ function separateSteps(source: string): string {
                 (ts.isArrowFunction(parent) || ts.isFunctionExpression(parent)) &&
                 ts.isCallExpression(call) &&
                 call.arguments.includes(parent) &&
-                /^test(?:\.(?:only|skip|fixme|fail))?$/.test(call.expression.getText(file))
+                /^test(?:\.(?:only|skip|fixme|fail))?$/.test(
+                    call.expression.getText(file),
+                )
             ) {
                 for (const statement of node.statements.slice(1)) {
                     if (!ts.isExpressionStatement(statement)) {
@@ -26,7 +28,10 @@ function separateSteps(source: string): string {
 
                     const expression = statement.expression;
 
-                    if (!ts.isAwaitExpression(expression) || !ts.isCallExpression(expression.expression)) {
+                    if (
+                        !ts.isAwaitExpression(expression) ||
+                        !ts.isCallExpression(expression.expression)
+                    ) {
                         continue;
                     }
 
@@ -64,15 +69,20 @@ function separateSteps(source: string): string {
 
     visit(file);
 
-    return offsets.sort((a, b) => b - a).reduce((text, offset) => {
-        return text.slice(0, offset) + '\n' + text.slice(offset);
-    }, source);
+    return offsets
+        .sort((a, b) => b - a)
+        .reduce((text, offset) => {
+            return text.slice(0, offset) + '\n' + text.slice(offset);
+        }, source);
 }
 
 export const parsers = {
     typescript: {
         ...typescript.typescript,
-        async preprocess(text: string, options: Parameters<NonNullable<Parser['preprocess']>>[1]) {
+        async preprocess(
+            text: string,
+            options: Parameters<NonNullable<Parser['preprocess']>>[1],
+        ) {
             const source = typescript.typescript.preprocess
                 ? await typescript.typescript.preprocess(text, options)
                 : text;
