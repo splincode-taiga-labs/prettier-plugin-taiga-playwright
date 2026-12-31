@@ -1,5 +1,7 @@
 # prettier-plugin-taiga-playwright
 
+[![npm version](https://img.shields.io/npm/v/prettier-plugin-taiga-playwright.svg)](https://www.npmjs.com/package/prettier-plugin-taiga-playwright)
+
 Separates Arrange, Act, and Assert steps with blank lines to keep Playwright tests readable and consistent.
 
 ## Usage
