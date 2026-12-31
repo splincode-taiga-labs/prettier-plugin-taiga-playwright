@@ -2,6 +2,10 @@
     "name": "prettier-plugin-taiga-playwright",
     "version": "0.1.0",
     "description": "Format Arrange, Act, and Assert steps in Playwright tests",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/splincode-taiga-labs/prettier-plugin-taiga-playwright.git"
+    },
     "type": "module",
     "exports": {
         "types": "./dist/index.d.ts",
